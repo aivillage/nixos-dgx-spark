@@ -186,6 +186,7 @@
             inherit nixglhost;
           };
           devShells.nvfp4 = pkgs.callPackage ./playbooks/nvfp4/shell.nix { inherit nixglhost; };
+          devShells.morpheus = pkgs.callPackage ./playbooks/morpheus/shell.nix { inherit nixglhost; };
           devShells.vllm-nix = pkgs.callPackage ./playbooks/vllm-nix/shell.nix { inherit nixglhost; };
           devShells.speculative-decoding = pkgs.callPackage ./playbooks/speculative-decoding/shell.nix {
             inherit nixglhost;
