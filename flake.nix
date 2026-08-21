@@ -101,6 +101,8 @@
 
           nixglhost = nix-gl-host.packages.${system}.default;
 
+          docaPackages = pkgs.callPackage ./packages/doca { };
+
           pre-commit-check = pre-commit-hooks.lib.${system}.run {
             src = ./.;
             hooks = {
@@ -215,10 +217,17 @@
           packages.dgx-dashboard = pkgs.callPackage ./packages/dgx-dashboard { };
           packages.openshell = pkgs.callPackage ./packages/openshell { };
           packages.perftest = pkgs.callPackage ./packages/perftest { };
+          packages.doca = pkgs.symlinkJoin {
+            name = "doca";
+            paths = builtins.attrValues docaPackages;
+          };
 
-          # Expose pkgs for downstream flakes to access ComfyUI packages, models, and fetchers
+          # Expose pkgs for downstream flakes to access ComfyUI packages, models, and fetchers.
+          # docaPackages is exposed here (rather than under `packages`) because it's an
+          # attrset of DOCA SDK components, not a single derivation -- use e.g.
+          # `nix build .#legacyPackages.aarch64-linux.docaPackages.gpunetio` to build one.
           legacyPackages = {
-            inherit pkgs;
+            inherit pkgs docaPackages;
           };
 
           checks = {
